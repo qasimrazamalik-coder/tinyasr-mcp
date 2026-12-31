@@ -1,6 +1,6 @@
 ---
 name: tinyasr-voice
-description: Offline speech to text with Telegram's TinyASR. Use to transcribe audio, video or voice notes, make SRT or VTT subtitles, detect the spoken language, or translate and interpret speech, in 75 languages including Urdu, Hindi, Punjabi, Arabic and English. Runs on the user's computer with no API key.
+description: Offline speech to text with Telegram's TinyASR. Use to transcribe audio, video, meetings or voice notes, make subtitles for a video (SRT, VTT), detect the spoken language, turn live microphone speech into text, or do translation and interpretation of speech, in 75 languages including Urdu, Hindi, Punjabi, Arabic and English. Runs on the user's computer with no API key.
 license: Apache-2.0
 compatibility: Needs Node.js 18+, FFmpeg, and internet the first time each language is used.
 ---
