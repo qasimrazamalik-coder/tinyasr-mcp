@@ -1,0 +1,10 @@
+tinyasr-mcp
+Copyright 2027 Qasim Raza Malik. Licensed under the Apache License 2.0.
+
+An independent project. Not made, endorsed or sponsored by Telegram.
+
+It downloads and runs TinyASR (https://github.com/dkaraush/tinyasr), Apache License 2.0, at a fixed commit.
+The threading and worker code follows TinyASR's own web demo (web/index.html), changed to run in Node.js.
+TinyASR's models were trained mainly on YODAS v3 (CC BY 3.0) and it uses Silero VAD (MIT).
+
+test/jfk.flac: President John F. Kennedy, inaugural address, 1961. Public domain. Copy from openai/whisper.

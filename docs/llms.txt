@@ -1,0 +1,19 @@
+# tinyasr-mcp
+
+> Free MCP server and agent skill that lets Claude, Codex, Ollama and other AI tools transcribe audio offline, in 75 languages, with Telegram's TinyASR.
+
+Independent project by Qasim Raza Malik, not made or endorsed by Telegram. Apache 2.0. Needs Node.js 18+ and FFmpeg. Audio is processed on the user's computer. TinyASR does not translate: the AI assistant translates the transcript.
+
+Start the MCP server: `npx -y github:qasimrazamalik-coder/tinyasr-mcp`
+
+Tools: transcribe_audio, detect_language, list_languages, check_setup
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/qasimrazamalik-coder/tinyasr-mcp/main/README.md): install steps for Claude Code, Claude Desktop, Codex, Ollama and others, accuracy, questions
+- [Skill guide](https://raw.githubusercontent.com/qasimrazamalik-coder/tinyasr-mcp/main/skills/tinyasr-voice/SKILL.md): how an agent should use it
+- [Source code](https://github.com/qasimrazamalik-coder/tinyasr-mcp)
+
+## Optional
+
+- [TinyASR](https://github.com/dkaraush/tinyasr): the speech model and engine, by Telegram

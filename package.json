@@ -1,0 +1,16 @@
+{
+  "name": "tinyasr-mcp",
+  "version": "1.0.0",
+  "description": "Offline speech to text for AI agents: MCP server and agent skill for Telegram's TinyASR. 75 languages, subtitles, no API key.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Qasim Raza Malik",
+  "homepage": "https://qasimrazamalik-coder.github.io/tinyasr-mcp/",
+  "repository": { "type": "git", "url": "git+https://github.com/qasimrazamalik-coder/tinyasr-mcp.git" },
+  "bugs": "https://github.com/qasimrazamalik-coder/tinyasr-mcp/issues",
+  "bin": { "tinyasr-mcp": "mcp/server.mjs", "tinyasr-voice": "skills/tinyasr-voice/scripts/tinyasr.mjs" },
+  "files": ["mcp", "skills", "NOTICE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/all.test.mjs" },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "tinyasr", "speech-to-text", "transcription", "subtitles", "offline", "telegram", "urdu", "agent-skills", "claude", "codex", "ollama", "whisper-alternative"]
+}

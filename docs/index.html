@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyASR MCP server: offline speech to text for AI agents</title>
+<meta name="description" content="Free MCP server and agent skill that lets Claude, Codex, Ollama and other AI tools transcribe audio offline, in 75 languages, with Telegram&#x27;s TinyASR.">
+<link rel="canonical" href="https://qasimrazamalik-coder.github.io/tinyasr-mcp/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%230b6e4f'%3E%3Crect x='3' y='12' width='4' height='8' rx='2'/%3E%3Crect x='10' y='5' width='4' height='22' rx='2'/%3E%3Crect x='17' y='9' width='4' height='14' rx='2'/%3E%3Crect x='24' y='13' width='4' height='6' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TinyASR MCP server: offline speech to text for AI agents">
+<meta property="og:description" content="Free MCP server and agent skill that lets Claude, Codex, Ollama and other AI tools transcribe audio offline, in 75 languages, with Telegram&#x27;s TinyASR.">
+<meta property="og:url" content="https://qasimrazamalik-coder.github.io/tinyasr-mcp/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "tinyasr-mcp", "description": "Free MCP server and agent skill that lets Claude, Codex, Ollama and other AI tools transcribe audio offline, in 75 languages, with Telegram's TinyASR.", "url": "https://qasimrazamalik-coder.github.io/tinyasr-mcp/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "1.0.0", "softwareRequirements": "Node.js 18+, FFmpeg", "license": "https://www.apache.org/licenses/LICENSE-2.0", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Qasim Raza Malik", "url": "https://github.com/qasimrazamalik-coder"}, "sameAs": ["https://github.com/qasimrazamalik-coder/tinyasr-mcp"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does TinyASR translate?", "acceptedAnswer": {"@type": "Answer", "text": "No. It turns speech into text in the same language. With this project, your AI assistant then translates that text."}}, {"@type": "Question", "name": "Is my audio sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool processes audio on your computer. It uses the internet only to download the engine and languages, from GitHub. The transcript goes to whatever AI model you use, so choose a local model if the text must stay private too."}}, {"@type": "Question", "name": "Why did my Urdu come out in Hindi script?", "acceptedAnswer": {"@type": "Answer", "text": "Spoken Urdu and Hindi sound alike, so automatic detection can choose either. Set the language to ur."}}, {"@type": "Question", "name": "Which languages are missing?", "acceptedAnswer": {"@type": "Answer", "text": "Pashto, Sindhi, Hindko, Nepali and Swahili, among others. Punjabi is written in Gurmukhi script only."}}, {"@type": "Question", "name": "Can it tell who is speaking?", "acceptedAnswer": {"@type": "Answer", "text": "No. It has no speaker labels."}}, {"@type": "Question", "name": "How is it different from Whisper?", "acceptedAnswer": {"@type": "Answer", "text": "Whisper can translate speech into English by itself, and its large model is a download of around 3 GB. TinyASR is about 30 to 40 MB per language and does not translate. See TinyASR's benchmark for accuracy side by side."}}, {"@type": "Question", "name": "Is it free for commercial work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This project and TinyASR, with its models, are under Apache 2.0."}}]}]</script>
+<style>
+:root{--bg:#fbfaf6;--ink:#1c2321;--soft:#55605c;--line:#d9d8cf;--accent:#0b6e4f;--panel:#f0efe7}
+@media (prefers-color-scheme:dark){:root{--bg:#141917;--ink:#e9ece8;--soft:#a5b0ab;--line:#303a36;--accent:#62c9a2;--panel:#1d2421}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,footer{max-width:46rem;margin:auto;padding:0 1.25rem}
+main{padding-top:4rem}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 1rem;text-wrap:balance}
+h2{font-size:1.5rem;margin:3.25rem 0 .75rem;line-height:1.25}
+h3{font-size:1.06rem;margin:1.6rem 0 .35rem}
+p{margin:.4rem 0 1rem} a{color:var(--accent)}
+.lead{font-size:1.2rem;color:var(--soft)}
+.go{display:inline-block;margin:.5rem 0 0;padding:.7rem 1.15rem;border-radius:.5rem;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:1rem;overflow-x:auto;font-size:.88rem;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace} p code,li code{background:var(--panel);padding:.1em .35em;border-radius:.25rem;font-size:.9em}
+table{border-collapse:collapse;width:100%} td,th{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--line)} td:last-child,th:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+li{margin:.3rem 0} footer{margin-top:4rem;padding-top:1.5rem;padding-bottom:3rem;border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Let your AI assistant listen</h1>
+<p class="lead">tinyasr-mcp is a free MCP server and agent skill that turns speech into text on your own computer. It runs TinyASR, Telegram's small open-source speech model, in 75 languages and script variants. No API key, and your audio is never uploaded.</p>
+<a class="go" href="https://github.com/qasimrazamalik-coder/tinyasr-mcp">Get it on GitHub</a>
+<h2>What you can ask</h2>
+<ul>
+<li>"Transcribe this voice note. It's in Urdu."</li>
+<li>"Make English subtitles for talk.mp4."</li>
+<li>"What language is this recording in?"</li>
+<li>"Translate this Arabic voice message into English."</li>
+</ul>
+<p>TinyASR writes what was said. Your assistant does the translating.</p>
+<h2>Install</h2>
+<p>You need Node.js 18 or newer, FFmpeg and Git.</p>
+<h3>Claude Code</h3><pre tabindex="0"><code>/plugin marketplace add qasimrazamalik-coder/tinyasr-mcp
+/plugin install tinyasr-voice@tinyasr-mcp</code></pre>
+<h3>Claude Desktop, Cursor, LM Studio and other MCP apps</h3><pre tabindex="0"><code>{
+  "mcpServers": {
+    "tinyasr": {
+      "command": "npx",
+      "args": ["-y", "github:qasimrazamalik-coder/tinyasr-mcp"]
+    }
+  }
+}</code></pre>
+<h3>Codex</h3><pre tabindex="0"><code>[mcp_servers.tinyasr]
+command = "npx"
+args = ["-y", "github:qasimrazamalik-coder/tinyasr-mcp"]
+startup_timeout_sec = 60
+tool_timeout_sec = 1800</code></pre>
+<h3>Ollama</h3><pre tabindex="0"><code>git clone https://github.com/qasimrazamalik-coder/tinyasr-mcp &amp;&amp; cd tinyasr-mcp
+node skills/tinyasr-voice/scripts/tinyasr.mjs voice.ogg --lang ur | ollama run qwen3:8b "Translate this into English:"</code></pre>
+<h2>How accurate is it?</h2>
+<p>Word error rates published by TinyASR on Google's FLEURS test. Lower is better.</p>
+<table><thead><tr><th scope="col">Language</th><th scope="col">Word error rate</th></tr></thead><tbody>
+<tr><td>Italian</td><td>4.9%</td></tr><tr><td>Arabic</td><td>5.0%</td></tr><tr><td>Persian</td><td>5.5%</td></tr><tr><td>English</td><td>7.8%</td></tr><tr><td>Hindi</td><td>10.4%</td></tr><tr><td>Urdu</td><td>13.1%</td></tr><tr><td>Bengali</td><td>14.4%</td></tr><tr><td>Punjabi</td><td>16.6%</td></tr>
+</tbody></table>
+<p>Source: <a href="https://github.com/dkaraush/tinyasr#models">TinyASR README</a>, read on 1 January 2027. Noise, names and people talking over each other cause more mistakes.</p>
+<h2>Questions</h2>
+<h3>Does TinyASR translate?</h3><p>No. It turns speech into text in the same language. With this project, your AI assistant then translates that text.</p><h3>Is my audio sent anywhere?</h3><p>No. This tool processes audio on your computer. It uses the internet only to download the engine and languages, from GitHub. The <strong>transcript</strong> goes to whatever AI model you use, so choose a local model if the text must stay private too.</p><h3>Why did my Urdu come out in Hindi script?</h3><p>Spoken Urdu and Hindi sound alike, so automatic detection can choose either. Set the language to <code>ur</code>.</p><h3>Which languages are missing?</h3><p>Pashto, Sindhi, Hindko, Nepali and Swahili, among others. Punjabi is written in Gurmukhi script only.</p><h3>Can it tell who is speaking?</h3><p>No. It has no speaker labels.</p><h3>How is it different from Whisper?</h3><p>Whisper can translate speech into English by itself, and its large model is a download of around 3 GB. TinyASR is about 30 to 40 MB per language and does not translate. See <a href="https://dkaraush.github.io/tinyasr/benchmark.html">TinyASR's benchmark</a> for accuracy side by side.</p><h3>Is it free for commercial work?</h3><p>Yes. This project and TinyASR, with its models, are under Apache 2.0.</p>
+</main>
+<footer>Made by <a href="https://github.com/qasimrazamalik-coder">Qasim Raza Malik</a>. Independent project, not made or endorsed by Telegram. Apache 2.0. Updated 1 January 2027.</footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "tinyasr-mcp",
+  "owner": { "name": "Qasim Raza Malik" },
+  "plugins": [{ "name": "tinyasr-voice", "source": "./", "description": "Offline speech to text, subtitles and translation help in 75 languages" }]
+}
