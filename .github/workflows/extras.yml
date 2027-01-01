@@ -1,0 +1,33 @@
+name: extras
+on:
+  push:
+    branches: [main]
+    paths: ['skills/tinyasr-voice/scripts/**', 'test/extras.test.mjs', '.github/workflows/extras.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extras:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            Linux) sudo apt-get update -q && sudo apt-get install -y -q ffmpeg ;;
+            macOS) brew install ffmpeg ;;
+            Windows) choco install ffmpeg -y --no-progress ;;
+          esac
+      - run: npm run test:extras

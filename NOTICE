@@ -8,3 +8,18 @@ The threading and worker code follows TinyASR's own web demo (web/index.html), c
 TinyASR's models were trained mainly on YODAS v3 (CC BY 3.0) and it uses Silero VAD (MIT).
 
 test/jfk.flac: President John F. Kennedy, inaugural address, 1961. Public domain. Copy from openai/whisper.
+
+Optional extras, downloaded by the user with --setup-extras. Changes made by this project are named.
+
+Translation: MADLAD-400 3B by Google (Apache-2.0), CTranslate2 version by Santhosh Thottingal.
+Pashto voice: pashto-ghag-yourtts by Nasim Bahar (Apache-2.0), changed to ONNX. The voice is the average of 60 anonymous
+  speakers of Google's FLEURS test set (CC BY 4.0).
+Hindi and Punjabi voices: Indic Tiny TTS by Sulabh Katiyar (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), repacked
+  without the training weights and the romanised word lists; each archive holds its own licence files. Trained on the Rasa dataset
+  by AI4Bharat (CC BY 4.0: Varadhan, Sankar, Raju and Khapra, INTERSPEECH 2024), with the Vocos vocoder by charactr (MIT).
+Urdu voice: piper-voice-ur-fasih by Ihor Shevchuk (MIT). English voice: Piper ljspeech (public domain LJ Speech recordings).
+Speaker labels: pyannote segmentation 3.0 (MIT, CNRS) and 3D-Speaker CAM++ (Apache-2.0), packaged by sherpa-onnx.
+Python packages: CTranslate2 (MIT), faster-whisper (MIT), SentencePiece (Apache-2.0), sherpa-onnx (Apache-2.0, includes
+  eSpeak NG, GPL-3.0, in its published wheel), ONNX Runtime (MIT), NumPy (BSD).
+
+Accuracy figures use Google's FLEURS test set (CC BY 4.0).

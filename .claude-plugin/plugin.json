@@ -1,7 +1,7 @@
 {
   "name": "tinyasr-voice",
-  "version": "1.0.0",
-  "description": "Offline speech to text, subtitles and translation help in 75 languages, with Telegram's TinyASR",
+  "version": "2.0.0",
+  "description": "Offline speech to text in 75 languages, translation, subtitles and voices, with Telegram's TinyASR",
   "author": { "name": "Qasim Raza Malik", "url": "https://github.com/qasimrazamalik-coder" },
   "homepage": "https://qasimrazamalik-coder.github.io/tinyasr-mcp/",
   "repository": "https://github.com/qasimrazamalik-coder/tinyasr-mcp",

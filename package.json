@@ -1,7 +1,7 @@
 {
   "name": "tinyasr-mcp",
-  "version": "1.0.0",
-  "description": "Offline speech to text for AI agents: MCP server and agent skill for Telegram's TinyASR. 75 languages, subtitles, no API key.",
+  "version": "2.0.0",
+  "description": "Offline speech to text, translation and voices for AI agents: MCP server and agent skill for Telegram's TinyASR. 75 languages, no API key.",
   "type": "module",
   "license": "Apache-2.0",
   "author": "Qasim Raza Malik",
@@ -11,6 +11,12 @@
   "bin": { "tinyasr-mcp": "mcp/server.mjs", "tinyasr-voice": "skills/tinyasr-voice/scripts/tinyasr.mjs" },
   "files": ["mcp", "skills", "NOTICE"],
   "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test test/all.test.mjs" },
-  "keywords": ["mcp", "mcp-server", "model-context-protocol", "tinyasr", "speech-to-text", "transcription", "subtitles", "offline", "telegram", "urdu", "agent-skills", "claude", "codex", "ollama", "whisper-alternative"]
+  "scripts": { "test": "node --test test/all.test.mjs",
+    "test:extras": "node --test test/extras.test.mjs" },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "tinyasr", "speech-to-text", "transcription", "translation",
+    "text-to-speech",
+    "subtitles", "offline", "telegram", "urdu",
+    "hindi",
+    "punjabi",
+    "pashto", "agent-skills", "claude", "codex", "ollama", "whisper-alternative"]
 }

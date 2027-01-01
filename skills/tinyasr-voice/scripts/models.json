@@ -1,0 +1,77 @@
+{
+ "translate": {
+  "title": "the translation model",
+  "version": "1",
+  "files": [
+   {
+    "url": "https://huggingface.co/santhosh/madlad400-3b-ct2/resolve/c32ad0cf118807ea6258d14be137547155842723/config.json",
+    "to": "config.json",
+    "sha256": "a428c51cd35517554523b3c6b6974a5928bc35e82b130869a543566a34a83b93",
+    "mb": 0
+   },
+   {
+    "url": "https://huggingface.co/santhosh/madlad400-3b-ct2/resolve/c32ad0cf118807ea6258d14be137547155842723/shared_vocabulary.json",
+    "to": "shared_vocabulary.json",
+    "sha256": "c327551ce3ca6efc7b437e11a267f79979893332dda8a1d146e2c950815193f8",
+    "mb": 5
+   },
+   {
+    "url": "https://huggingface.co/santhosh/madlad400-3b-ct2/resolve/c32ad0cf118807ea6258d14be137547155842723/sentencepiece.model",
+    "to": "sentencepiece.model",
+    "sha256": "ef11ac9a22c7503492f56d48dce53be20e339b63605983e9f27d2cd0e0f3922c",
+    "mb": 4
+   },
+   {
+    "url": "https://huggingface.co/santhosh/madlad400-3b-ct2/resolve/c32ad0cf118807ea6258d14be137547155842723/model.bin",
+    "to": "model.bin",
+    "sha256": "f3c87256a2c888100c179d7dcd7f41df17c767469546c59d32c7dde86c740a6b",
+    "mb": 2950
+   }
+  ]
+ },
+ "speakers": {
+  "title": "the speaker model",
+  "version": "1",
+  "files": [
+   {
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2",
+    "to": "a.tar.bz2",
+    "sha256": "24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488",
+    "mb": 7,
+    "unpack": true
+   },
+   {
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+    "to": "voice.onnx",
+    "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+    "mb": 28
+   }
+  ]
+ },
+ "voice-en": {
+  "title": "the English voice",
+  "version": "1",
+  "files": [
+   {
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-ljspeech-medium.tar.bz2",
+    "to": "a.tar.bz2",
+    "sha256": "3dfb4b759d8be032a4903a9538d128b0fda2a06ab1de6cbc2d93a97e2dd83dba",
+    "mb": 67,
+    "unpack": true
+   }
+  ]
+ },
+ "voice-ur": {
+  "title": "the Urdu voice",
+  "version": "1",
+  "files": [
+   {
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ur_PK-fasih-medium.tar.bz2",
+    "to": "a.tar.bz2",
+    "sha256": "de64e03109f3c896b7cf910db6d9ffd2703e3d665580d9a19bedbf3e0760d0e4",
+    "mb": 67,
+    "unpack": true
+   }
+  ]
+ }
+}
