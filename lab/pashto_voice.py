@@ -9,7 +9,7 @@ import glob
 for f in glob.glob(d + "/*.md") + glob.glob(d + "/*.py"):
     t = open(f, encoding="utf-8").read(); print("FILE", f.split("/")[-1], len(t)); print(t[:6000] if f.endswith(".py") else "\n".join(l for l in t.split("\n") if "clean" in l.lower()))
 from TTS.tts.utils.text import cleaners
-if not hasattr(cleaners, cfg["text_cleaner"]): print("CLEANER missing, using whitespace only"); setattr(cleaners, cfg["text_cleaner"], lambda t: " ".join(t.split()))
+if not hasattr(cleaners, cfg["text_cleaner"]): print("CLEANER missing, using whitespace only"); setattr(cleaners, cfg["text_cleaner"], lambda t, lang=None: " ".join(t.split()))
 from TTS.tts.configs.vits_config import VitsConfig
 from TTS.tts.models.vits import Vits
 # The release names its speakers but does not carry their voice vectors. We do not copy one person's voice:
