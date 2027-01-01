@@ -767,6 +767,7 @@ async function shortText(pcm, lang, o) {
   const job = text(lang, l => failing((e, n) => x.tinyasr_file_new(m, l, o.fast ? 1 : 0, e, n)));
   try {
     if (o.words) text(o.words, w => text('', z => x.tinyasr_file_set_context(job, w, z, z, 0)));
+    audio(new Float32Array(RATE / 4), (p, n) => x.tinyasr_file_push(job, p, n));
     audio(pcm, (p, n) => x.tinyasr_file_push(job, p, n));
     audio(new Float32Array(RATE / 2), (p, n) => x.tinyasr_file_push(job, p, n));
     x.tinyasr_file_finish(job);

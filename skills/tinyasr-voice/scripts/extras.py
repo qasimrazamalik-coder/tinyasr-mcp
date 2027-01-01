@@ -375,33 +375,44 @@ def speak(text, lang, out, speed=1.0):
 
 # ---- conversation: cut the microphone into sentences ----
 class Listener:
+    LEAD = int(RATE * 0.35)  # the detector notices speech a little late: keep what came just before
+
     def __init__(self, vad):
         import sherpa_onnx
-        c = sherpa_onnx.VadModelConfig(silero_vad=sherpa_onnx.SileroVadModelConfig(model=vad, threshold=0.5, min_silence_duration=0.7, min_speech_duration=0.3,
-                                                                                  max_speech_duration=25), sample_rate=RATE)
-        self.v = sherpa_onnx.VoiceActivityDetector(c, buffer_size_in_seconds=60)
-        self.window = c.silero_vad.window_size
-        self.rest = None
+        self.config = sherpa_onnx.VadModelConfig(silero_vad=sherpa_onnx.SileroVadModelConfig(
+            model=vad, threshold=0.5, min_silence_duration=0.7, min_speech_duration=0.3, max_speech_duration=25), sample_rate=RATE)
+        self.window = self.config.silero_vad.window_size
+        self.reset()
+
+    def reset(self):
+        import numpy as np
+        import sherpa_onnx
+        self.v = sherpa_onnx.VoiceActivityDetector(self.config, buffer_size_in_seconds=60)
+        self.sound = np.zeros(0, dtype=np.float32)  # recent sound, starting at sample number self.first
+        self.first = self.given = self.used = 0
 
     def push(self, raw, end):
         import numpy as np
-        a = np.frombuffer(base64.b64decode(raw), dtype=np.float32) if raw else np.zeros(0, dtype=np.float32)
-        a = a if self.rest is None else np.concatenate([self.rest, a])
-        n = len(a) // self.window * self.window
-        for i in range(0, n, self.window):
-            self.v.accept_waveform(a[i:i + self.window])
-        self.rest = a[n:]
+        if raw:
+            self.sound = np.concatenate([self.sound, np.frombuffer(base64.b64decode(raw), dtype=np.float32)])
+        while self.first + len(self.sound) - self.given >= self.window:
+            i = self.given - self.first
+            self.v.accept_waveform(self.sound[i:i + self.window])
+            self.given += self.window
         if end:
             self.v.flush()
         out = []
         while not self.v.empty():
-            out.append(base64.b64encode(np.asarray(self.v.front.samples, dtype=np.float32).tobytes()).decode())
+            start, stop = self.v.front.start, self.v.front.start + len(self.v.front.samples)
+            a = max(start - self.LEAD, self.used, self.first)
+            self.used = stop
+            out.append(base64.b64encode(self.sound[a - self.first:stop - self.first].tobytes()).decode())
             self.v.pop()
+        extra = len(self.sound) - 60 * RATE
+        if extra > 0:
+            self.sound = self.sound[extra:]
+            self.first += extra
         return out
-
-    def reset(self):
-        self.v.reset()
-        self.rest = None
 
 
 def handle(m):

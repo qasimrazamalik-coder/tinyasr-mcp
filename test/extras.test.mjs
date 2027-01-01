@@ -56,14 +56,16 @@ const stitch = (name, ...parts) => {
   return f;
 };
 test('labels two speakers', () => {
-  const out = run([stitch('two.wav', 'en', 'ur', 'en'), '--from', 'en', '--speakers', '2', '--names', 'Sara,Ali']);
+  run(['--say', 'Yes, I can come with you, but only after nine o clock.', '--from', 'en', '--out', tmp, '--name', 'other']);
+  const low = path.join(tmp, 'low.wav'); // the same voice, much deeper, is a second person
+  assert.equal(spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, 'other.wav'), '-af', 'asetrate=22050*0.72,aresample=22050,atempo=1.3', low]).status, 0);
+  const out = run([stitch('two.wav', 'en', 'low', 'en'), '--from', 'en', '--speakers', '2', '--names', 'Sara,Ali']);
   console.log(out);
-  assert.match(out, /^Sara: /);
-  assert.match(out, /\nAli: /);
+  assert.match(out, /^Sara: I am going[^]+\nAli: [^]+\nSara: I am going/);
 });
 for (const pair of ['ur,en', 'hi,en', 'pa,en', 'ps,en']) test(`conversation ${pair}`, () => {
   const [a] = pair.split(','), out = run(['--talk', pair, stitch(`talk-${a}.wav`, a, 'en')]);
   console.log(out);
-  assert.match(out, new RegExp(`\\[${a}\\] .+\\n\\[en\\] .+`));
+  assert.match(out, new RegExp(`\\[${a}\\] ${HELLO[a].split(' ')[0]} .+\\n\\[en\\] .+`)); // the first word must not be cut off
   assert.match(out, new RegExp(`\\[en\\] .+\\n\\[${a}\\] .+`));
 });
