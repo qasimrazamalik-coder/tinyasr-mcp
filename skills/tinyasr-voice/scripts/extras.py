@@ -233,13 +233,14 @@ def pashto(path, words):
     m = once("pashto", make)
     sound = read_sound(path)
     got, info = m.transcribe(sound, language="ps", task="transcribe", beam_size=5, vad_filter=True, word_timestamps=True,
-                             condition_on_previous_text=False, hotwords=words or None)
+                             condition_on_previous_text=False, hotwords=words or None, hallucination_silence_threshold=2)
     out, told = [], 0
     for s in got:
         # Whisper makes up text in silence and noise: leave those parts out
-        if s.no_speech_prob > 0.8 and s.avg_logprob < -1 or s.compression_ratio > 2.8:
+        seconds = min(s.end, info.duration) - s.start
+        if s.no_speech_prob > 0.8 and s.avg_logprob < -1 or s.compression_ratio > 2.8 or len(s.text) > 30 * max(seconds, 0.1):
             continue
-        out += [{"text": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)} for w in s.words or [] if w.word.strip()]
+        out += [{"text": w.word.strip().replace(",", "،").replace("?", "؟"), "start": round(w.start, 3), "end": round(min(w.end, info.duration), 3)} for w in s.words or [] if w.word.strip()]
         if s.end - told > 60:
             told = s.end
             note("Pashto: %d of %d s" % (s.end, info.duration))

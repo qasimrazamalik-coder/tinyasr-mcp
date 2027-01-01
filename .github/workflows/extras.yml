@@ -1,7 +1,7 @@
 name: extras
 on:
   push:
-    branches: [main]
+    branches: [main, v2]
     paths: ['skills/tinyasr-voice/scripts/**', 'test/extras.test.mjs', '.github/workflows/extras.yml']
   workflow_dispatch:
 permissions:

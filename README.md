@@ -107,7 +107,7 @@ They are optional. They need Python 3.10 to 3.13 and download once:
 node skills/tinyasr-voice/scripts/tinyasr.mjs --setup-extras all
 ```
 
-Or pick from `translate` (3 GB), `pashto` (@PSMB), `voices` (@VMB) and `speakers` (35 MB). The Python packages need about 1 GB more. With an NVIDIA card, translation and Pashto use it by themselves. You can also ask your assistant to install them.
+Or pick from `translate` (3 GB), `pashto` (670 MB), `voices` (420 MB) and `speakers` (35 MB). The Python packages are about 150 MB, or 1.3 GB on a computer with an NVIDIA card, which translation and Pashto then use by themselves. You can also ask your assistant to install them.
 
 ```bash
 cd skills/tinyasr-voice/scripts

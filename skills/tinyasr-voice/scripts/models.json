@@ -73,5 +73,57 @@
     "unpack": true
    }
   ]
+ },
+ "voice-hi": {
+  "title": "the Hindi voice",
+  "version": "1",
+  "files": [
+   {
+    "url": "https://github.com/qasimrazamalik-coder/tinyasr-mcp/releases/download/models-v1/voice-hindi.tar.gz",
+    "to": "a.tar.gz",
+    "sha256": "d96f80b18c569737b59f8d780cde748d7c703310444b2307ea4b284e19f33941",
+    "mb": 85,
+    "unpack": true
+   }
+  ]
+ },
+ "voice-pa": {
+  "title": "the Punjabi voice",
+  "version": "1",
+  "files": [
+   {
+    "url": "https://github.com/qasimrazamalik-coder/tinyasr-mcp/releases/download/models-v1/voice-punjabi.tar.gz",
+    "to": "a.tar.gz",
+    "sha256": "2a1dbc6547be264becb2e057025170d6fb0b1fa79031c08e8841cd9d8301553c",
+    "mb": 85,
+    "unpack": true
+   }
+  ]
+ },
+ "voice-ps": {
+  "title": "the Pashto voice",
+  "version": "1",
+  "files": [
+   {
+    "url": "https://github.com/qasimrazamalik-coder/tinyasr-mcp/releases/download/models-v1/voice-pashto.tar.gz",
+    "to": "a.tar.gz",
+    "sha256": "dd8bd44989dcbf7fa3ddd5ec5baf88fb4cec303ae17fd36e3f7c844135239977",
+    "mb": 118,
+    "unpack": true
+   }
+  ]
+ },
+ "pashto-speech": {
+  "title": "the Pashto speech model",
+  "version": "1",
+  "files": [
+   {
+    "url": "https://github.com/qasimrazamalik-coder/tinyasr-mcp/releases/download/models-v1/pashto-speech.tar.gz",
+    "to": "a.tar.gz",
+    "sha256": "ae19006df26e3640646dab0ea69b3fc4a87dea0c1a710ef46cc8c64762ea0a2b",
+    "mb": 673,
+    "unpack": true
+   }
+  ]
  }
 }
