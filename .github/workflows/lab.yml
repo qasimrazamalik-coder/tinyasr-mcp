@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   whisper:
+    if: contains(github.event.head_commit.message, '[whisper]')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -21,6 +22,7 @@ jobs:
       - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "transformers<5" ctranslate2 faster-whisper jiwer huggingface_hub
       - run: cd lab && python pashto_compare.py ${{ matrix.m }} ${{ matrix.f }}
   ctc:
+    if: contains(github.event.head_commit.message, '[ctc]')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -34,6 +36,7 @@ jobs:
       - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "transformers<5" soundfile jiwer huggingface_hub
       - run: cd lab && python pashto_ctc.py ${{ matrix.m }}
   translate:
+    if: contains(github.event.head_commit.message, '[translate]')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -43,13 +46,14 @@ jobs:
       - run: pip install -q ctranslate2 sentencepiece sacrebleu huggingface_hub
       - run: cd lab && python translate_eval.py
   voice:
+    if: contains(github.event.head_commit.message, '[voice]')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
-      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q coqui-tts "transformers<5" onnx onnxruntime soundfile huggingface_hub
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q "coqui-tts[codec]" "transformers<5" onnx onnxruntime soundfile huggingface_hub
       - run: cd lab && python pashto_voice.py
       - uses: actions/upload-artifact@v4
         with: { name: voice, path: lab/out }

@@ -4,6 +4,12 @@ from huggingface_hub import snapshot_download
 d = snapshot_download("Nasimbahar/pashto-ghag-yourtts"); cfg = json.load(open(d + "/config.json", encoding="utf-8"))
 known = json.load(open(d + "/KNOWN_SPEAKERS.json", encoding="utf-8")); print(json.dumps(known, ensure_ascii=False)[:1500])
 a = cfg["model_args"]; c = cfg["characters"]; print({k: a.get(k) for k in ("num_chars","use_d_vector_file","d_vector_dim","use_sdp","use_language_embedding","embedded_language_dim","noise_scale","inference_noise_scale","length_scale","inference_noise_scale_dp","encoder_sample_rate")}); print("CHARS", json.dumps(c, ensure_ascii=False)); print({k: cfg.get(k) for k in ("add_blank","use_phonemes","text_cleaner","enable_eos_bos_chars","audio")})
+print("FILES", sorted(os.listdir(d)))
+import glob
+for f in glob.glob(d + "/*.md") + glob.glob(d + "/*.py"):
+    t = open(f, encoding="utf-8").read(); print("FILE", f.split("/")[-1], len(t)); print(t[:6000] if f.endswith(".py") else "\n".join(l for l in t.split("\n") if "clean" in l.lower()))
+from TTS.tts.utils.text import cleaners
+if not hasattr(cleaners, cfg["text_cleaner"]): print("CLEANER missing, using whitespace only"); setattr(cleaners, cfg["text_cleaner"], lambda t: " ".join(t.split()))
 from TTS.tts.configs.vits_config import VitsConfig
 from TTS.tts.models.vits import Vits
 for x in ("d_vector_file","speakers_file"): cfg[x] = a[x] = d + "/speakers.pth"
