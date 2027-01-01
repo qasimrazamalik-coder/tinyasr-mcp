@@ -74,3 +74,20 @@ jobs:
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q jiwer huggingface_hub
       - run: cd lab && python accuracy.py ${{ matrix.c }} ${{ matrix.l }}
+  models:
+    if: contains(github.event.head_commit.message, '[models]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: write, actions: read }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v5
+        with: { name: voice, path: lab/voice, run-id: 53103564500, github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v5
+        with: { name: pashto-speech, path: lab/ct2, run-id: 53102504893, github-token: "${{ github.token }}" }
+      - run: pip install -q numpy huggingface_hub
+      - run: cd lab && python package.py male 0.3,1.2,0.3 "Pashto speech to text. Model: Nasimbahar/pashto-ghag-whisper-medium-asr by Nasim Bahar (Apache-2.0)."
+      - run: gh release create models-v1 lab/rel/* --target main --prerelease --title "Model files for the extras" --notes-file lab/models-notes.md
+        env: { GH_TOKEN: "${{ github.token }}" }
