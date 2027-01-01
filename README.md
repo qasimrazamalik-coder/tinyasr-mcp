@@ -169,18 +169,18 @@ Speech to text with this tool, on random clips of the same test set, with the la
 | Urdu (test) | 200 | 13.2% |
 | Hindi (test) | 200 | 13.3% |
 | Punjabi (test) | 200 | 14.9% |
-| Pashto (test, extra) | 100 | @PSWER |
+| Pashto (test, extra) | 100 | 34.0% |
 
 Offline translation, 80 sentences each way. chrF runs from 0 to 100 and higher is better:
 
 | Pair | Into English | From English |
 |---|---|---|
-| Hindi | 65 | 54 |
-| Punjabi | 63 | 48 |
-| Urdu | 59 | 47 |
-| Pashto | 59 | 41 |
+| Hindi | 64 | 53 |
+| Punjabi | 63 | 47 |
+| Urdu | 59 | 46 |
+| Pashto | 56 | 40 |
 
-So translation **into** English is better than translation from English, and Pashto is the weakest. Claude or GPT usually translate better. Use the offline one for privacy, or when there is no internet.
+**Pashto is still rough:** about one word in three is wrong, so use it to get the meaning of a recording, not an exact record. So translation **into** English is better than translation from English, and Pashto is the weakest. Claude or GPT usually translate better. Use the offline one for privacy, or when there is no internet.
 
 Automatic detection chose Urdu for 21 of 30 Urdu clips and Hindi for most of the others. Save your usual languages once (`--usual ur,en`) and this goes away, unless you use both.
 
@@ -198,7 +198,7 @@ No. This tool processes audio on your computer. It uses the internet only to dow
 Spoken Urdu and Hindi sound alike, so automatic detection can choose either. Set the language to `ur`, or save your usual languages once with `--usual ur,en`.
 
 ### Which languages are missing?
-Sindhi, Hindko, Nepali and Swahili speech, among others. Pashto speech needs the optional extra.
+Sindhi, Hindko, Nepali and Swahili speech, among others. Pashto speech needs the optional extra, and is much less accurate than the others.
 
 ### Can it tell who is speaking?
 Yes, with the speakers extra. It separates the voices, and you give the names. It can mix people up when they talk over each other or sound alike, and it is more reliable when you say how many people there are.
@@ -210,7 +210,7 @@ No. It waits until you finish a sentence, then shows or speaks the translation. 
 Whisper can translate speech into English by itself, and its large model is a download of around 3 GB. TinyASR is about 30 to 40 MB per language. See [TinyASR's benchmark](https://dkaraush.github.io/tinyasr/benchmark.html) for accuracy side by side.
 
 ### Is it free for commercial work?
-Yes. This project and TinyASR are under Apache 2.0, and every extra was chosen because its licence allows commercial use (Apache 2.0, MIT or CC BY 4.0). The CC BY voices ask you to credit their makers, listed in the NOTICE file.
+Yes. This project and TinyASR are under Apache 2.0, and every extra was chosen because its licence allows commercial use (Apache 2.0, MIT or CC BY 4.0). The CC BY voices ask you to credit their makers, listed in the NOTICE file. One Python package, sherpa-onnx, also contains eSpeak NG (GPL 3.0), which matters if you ship it inside your own product.
 
 ## Safety
 

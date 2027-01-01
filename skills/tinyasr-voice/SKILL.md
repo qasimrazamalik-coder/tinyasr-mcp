@@ -32,7 +32,7 @@ If the `transcribe_audio` MCP tool and its companions are available, you can use
 - **Urdu and Hindi sound alike**, so detection can mix them up. Pass `--from ur` or `--from hi`. If the user has usual languages, save them once: `--usual ur,en`.
 - Other letters: `--script roman` (Urdu, Hindi, Punjabi) and `--script shahmukhi` (Punjabi as written in Pakistan). These are made by rules from the sounds, so check names.
 - Names come out wrong? `--add-words "Abbottabad,Mandrochh"` listens for them from now on (write each name in the letters of the spoken language too). `--add-fix "primera=Primeura"` always corrects a spelling. `--settings` shows them, `--forget "word"` removes one. Only save what the user wants saved.
-- Pashto (`ps`) needs the extra. Automatic detection does not know Pashto, so always pass `--from ps`.
+- Pashto (`ps`) needs the extra. Automatic detection does not know Pashto, so always pass `--from ps`. Expect about one wrong word in three: tell the user it gives the gist, not an exact record.
 - One recording is read as one language. For a recording that switches language, cut it with FFmpeg and run each part with its own `--from`.
 - Hindko, Sindhi, Nepali and Swahili speech are not supported. Say so. Do not use a similar language without telling the user.
 
