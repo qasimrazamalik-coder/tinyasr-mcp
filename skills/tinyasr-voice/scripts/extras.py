@@ -193,7 +193,7 @@ def translate(lines, to):
         res = m.translate_batch(tokens, beam_size=4, max_batch_size=2048, batch_type="tokens", no_repeat_ngram_size=8,
                                 max_decoding_length=min(512, longest * 3 + 20))
         for j, r in zip(part, res):
-            got[j] = re.sub(r"^[-–] +", "", sp.decode(r.hypotheses[0]).strip())
+            got[j] = re.sub(r"(?<=\d): (?=\d\d\b)", ":", re.sub(r"^[-–] +", "", sp.decode(r.hypotheses[0]).strip()))  # 7: 30 is 7:30
         if len(order) > 64:
             note("Translated %d of %d" % (min(k + 64, len(order)), len(order)))
     for j, (i, _) in enumerate(jobs):
