@@ -91,3 +91,15 @@ jobs:
           python package.py male 0.3,1.2,0.3 "Pashto speech to text. Model: Nasimbahar/pashto-ghag-whisper-medium-asr by Nasim Bahar (Apache-2.0)."
       - run: gh release create models-v1 lab/rel/* --target main --prerelease --title "Model files for the extras" --notes-file lab/models-notes.md
         env: { GH_TOKEN: "${{ github.token }}" }
+  pashto:
+    if: contains(github.event.head_commit.message, '[pashto]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: { ref: v2, path: v2 }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q jiwer huggingface_hub
+      - run: cd lab && export CLI=../v2/skills/tinyasr-voice/scripts/tinyasr.mjs && node $CLI --setup-extras pashto && python accuracy.py ps_af ps 100
