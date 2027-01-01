@@ -61,7 +61,7 @@ test('labels two speakers', () => {
   assert.equal(spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, 'other.wav'), '-af', 'asetrate=22050*0.72,aresample=22050,atempo=1.3', low]).status, 0);
   const out = run([stitch('two.wav', 'en', 'low', 'en'), '--from', 'en', '--speakers', '2', '--names', 'Sara,Ali']);
   console.log(out);
-  assert.match(out, /^Sara: I am going[^]+\nAli: [^]+\nSara: I am going/);
+  assert.match(out, /^Sara: I('m| am) going[^]+\nAli: [^]+\nSara: I('m| am) going/);
 });
 for (const pair of ['ur,en', 'hi,en', 'pa,en', 'ps,en']) test(`conversation ${pair}`, () => {
   const [a] = pair.split(','), out = run(['--talk', pair, stitch(`talk-${a}.wav`, a, 'en')]);

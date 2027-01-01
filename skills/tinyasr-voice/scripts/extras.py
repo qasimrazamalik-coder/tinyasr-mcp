@@ -293,7 +293,9 @@ def piper(name):
         inner = next(d for d in glob.glob(os.path.join(folder, "*")) if os.path.isdir(d))
         c = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
             vits=sherpa_onnx.OfflineTtsVitsModelConfig(model=glob.glob(os.path.join(inner, "*.onnx"))[0], tokens=os.path.join(inner, "tokens.txt"),
-                                                       data_dir=os.path.join(inner, "espeak-ng-data")), num_threads=threads()), max_num_sentences=1)
+                                                       data_dir=os.path.join(inner, "espeak-ng-data"),
+                                                       noise_scale=0.333, noise_scale_w=0.333, length_scale=1.1),  # calmer and a little slower: much clearer in Urdu
+            num_threads=threads()), max_num_sentences=1)
         if not c.validate():
             raise Problem("The voice could not be loaded.")
         return sherpa_onnx.OfflineTts(c)
