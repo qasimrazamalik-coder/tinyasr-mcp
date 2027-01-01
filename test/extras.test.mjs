@@ -28,6 +28,12 @@ for (const l of ['ur', 'hi', 'pa', 'ps']) test(`${l} to English and back`, () =>
   assert.match(en, /market|bazaar|bazar|shop/i);
   assert.match(back, SCRIPT[l]);
 });
+test('translation adds nothing', () => {
+  const out = run(['--translate', '-', '--to', 'en'], `${HELLO.hi}\nधन्यवाद।\n${HELLO.pa}`).split('\n');
+  console.log(out.join('\n'));
+  assert.equal(out.length, 3);
+  assert.ok(out.every(l => l.split(' ').length < 16 && (l.match(/[.!?]/g) || []).length <= 1), out.join('\n'));
+});
 for (const l of ['en', 'ur', 'hi', 'pa', 'ps']) test(`${l} voice is understood when listened to again`, () => {
   const f = run(['--say', '-', '--from', l, '--out', tmp, '--name', l], HELLO[l]), heard = run([f, '--from', l]);
   console.log(`${l} said:  ${HELLO[l]}\n${l} heard: ${heard}`);

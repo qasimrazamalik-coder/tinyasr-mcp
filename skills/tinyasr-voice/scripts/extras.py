@@ -150,7 +150,7 @@ def translator():
         folder = model("translate")
         sp = sentencepiece.SentencePieceProcessor(model_file=os.path.join(folder, "sentencepiece.model"))
         m = with_fallback(lambda d, p: ctranslate2.Translator(folder, device=d, compute_type=p, inter_threads=1, intra_threads=threads()),
-                          lambda t: t.translate_batch([sp.encode("<2ur> Hello.", out_type=str)], max_decoding_length=8))
+                          lambda t: t.translate_batch([sp.encode("<2ur> Hello.", out_type=str) + ["</s>"]], max_decoding_length=8))
         return m, sp
     return once("translate", make)
 
@@ -187,12 +187,13 @@ def translate(lines, to):
     got = {}
     for k in range(0, len(order), 64):
         part = order[k:k + 64]
-        tokens = [sp.encode("<2%s> %s" % (tag, jobs[j][1]), out_type=str) for j in part]
+        # without the end marker the model does not know where to stop, and makes up more text
+        tokens = [sp.encode("<2%s> %s" % (tag, jobs[j][1]), out_type=str) + ["</s>"] for j in part]
         longest = max(map(len, tokens))
-        res = m.translate_batch(tokens, beam_size=4, max_batch_size=2048, batch_type="tokens", no_repeat_ngram_size=5,
-                                repetition_penalty=1.1, max_decoding_length=min(512, longest * 3 + 20))
+        res = m.translate_batch(tokens, beam_size=4, max_batch_size=2048, batch_type="tokens", no_repeat_ngram_size=8,
+                                max_decoding_length=min(512, longest * 3 + 20))
         for j, r in zip(part, res):
-            got[j] = sp.decode(r.hypotheses[0]).strip()
+            got[j] = re.sub(r"^[-–] +", "", sp.decode(r.hypotheses[0]).strip())
         if len(order) > 64:
             note("Translated %d of %d" % (min(k + 64, len(order)), len(order)))
     for j, (i, _) in enumerate(jobs):
