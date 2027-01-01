@@ -98,7 +98,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
-        with: { ref: v2, path: v2 }
+        with: { ref: v2, path: v2, fetch-depth: 1 }
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q jiwer huggingface_hub
