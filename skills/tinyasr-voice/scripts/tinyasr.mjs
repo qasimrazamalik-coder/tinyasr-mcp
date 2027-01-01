@@ -785,6 +785,7 @@ async function talk(input, o, recorded) {
   for (const l of pair) if (l !== 'ps') await model(l);
   await extras({ op: 'listen', vad });
   await extras({ op: 'translate', lines: ['Hello.'], to: pair[0] }); // load it before anyone speaks
+  if (pair.includes('ps')) await shortText(new Float32Array(RATE), 'ps', o);
   let stopping = false, last = pair[0];
   process.once('SIGINT', () => { stopping = true; say('\nStopping...'); });
   say(`Speak ${pair[0]} or ${pair[1]}, one person at a time. Press Ctrl+C to stop.`);

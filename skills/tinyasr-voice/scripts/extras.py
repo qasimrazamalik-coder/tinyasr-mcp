@@ -230,15 +230,16 @@ def pashto(path, words):
         folder = model("pashto-speech")
         return with_fallback(lambda d, p: WhisperModel(folder, device=d, compute_type=p, cpu_threads=threads()),
                              lambda m: list(m.transcribe(np.zeros(RATE, dtype=np.float32), language="ps")[0]))
+    from faster_whisper import BatchedInferencePipeline
     m = once("pashto", make)
     sound = read_sound(path)
-    got, info = m.transcribe(sound, language="ps", task="transcribe", beam_size=5, vad_filter=True, word_timestamps=True,
-                             condition_on_previous_text=False, hotwords=words or None, hallucination_silence_threshold=2)
+    # This model was trained without time marks. Read one stretch of speech at a time, each exactly once:
+    # the usual way of moving through a recording goes back for leftovers and makes up text there.
+    got, info = BatchedInferencePipeline(m).transcribe(sound, language="ps", task="transcribe", beam_size=5, batch_size=8 if device()[0] == "cuda" else 1,
+                                                       vad_filter=True, word_timestamps=True, hotwords=words or None)
     out, told = [], 0
     for s in got:
-        # Whisper makes up text in silence and noise: leave those parts out
-        seconds = min(s.end, info.duration) - s.start
-        if s.no_speech_prob > 0.8 and s.avg_logprob < -1 or s.compression_ratio > 2.8 or len(s.text) > 30 * max(seconds, 0.1):
+        if s.no_speech_prob > 0.8 and s.avg_logprob < -1 or s.compression_ratio > 2.8 or len(s.text) > 35 * max(s.end - s.start, 0.1):
             continue
         out += [{"text": w.word.strip().replace(",", "،").replace("?", "؟"), "start": round(w.start, 3), "end": round(min(w.end, info.duration), 3)} for w in s.words or [] if w.word.strip()]
         if s.end - told > 60:
